@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Teddy Day 💗 My Jalebi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle at top,#ffe3f1,#ff9fcd);
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+
+/* Floating hearts background */
+.heart-bg{
+  position:absolute;
+  font-size:18px;
+  opacity:0.6;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  from{transform:translateY(100vh) scale(0.6);}
+  to{transform:translateY(-10vh) scale(1.2);}
+}
+
+/* 3D Scene */
+.scene{
+  perspective:1000px;
+}
+
+.card{
+  width:360px;
+  padding:22px;
+  background:rgba(255,255,255,0.4);
+  backdrop-filter:blur(10px);
+  border-radius:26px;
+  text-align:center;
+  transform-style:preserve-3d;
+  animation:cardMove 4s ease-in-out infinite;
+  box-shadow:0 30px 60px rgba(0,0,0,0.25);
+}
+
+@keyframes cardMove{
+  0%,100%{transform:rotateX(0deg) rotateY(0deg) translateY(0);}
+  50%{transform:rotateX(6deg) rotateY(-6deg) translateY(-12px);}
+}
+
+/* Teddy */
+.teddy{
+  position:relative;
+  width:200px;
+  height:240px;
+  margin:0 auto;
+  transform-style:preserve-3d;
+}
+
+.head{
+  width:130px;
+  height:130px;
+  background:#c58b5a;
+  border-radius:50%;
+  margin:auto;
+  position:relative;
+  transform:translateZ(25px);
+  box-shadow:inset -12px -12px 20px rgba(0,0,0,0.2);
+}
+
+.ear{
+  width:50px;
+  height:50px;
+  background:#c58b5a;
+  border-radius:50%;
+  position:absolute;
+  top:12px;
+}
+.ear.left{left:-22px}
+.ear.right{right:-22px}
+
+.eye{
+  width:10px;
+  height:10px;
+  background:#000;
+  border-radius:50%;
+  position:absolute;
+  top:52px;
+}
+.eye.left{left:38px}
+.eye.right{right:38px}
+
+.nose{
+  width:18px;
+  height:14px;
+  background:#000;
+  border-radius:50%;
+  position:absolute;
+  top:78px;
+  left:56px;
+}
+
+.body{
+  width:160px;
+  height:130px;
+  background:#c58b5a;
+  border-radius:90px;
+  margin:-8px auto 0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transform:translateZ(12px);
+}
+
+.heart{
+  font-size:26px;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.25)}
+  100%{transform:scale(1)}
+}
+
+/* Text */
+h1{
+  margin:14px 0 8px;
+  font-size:24px;
+  color:#6b0036;
+}
+
+p{
+  font-size:14px;
+  line-height:1.7;
+  color:#4a0024;
+  background:rgba(255,255,255,0.45);
+  padding:14px;
+  border-radius:16px;
+}
+
+.signature{
+  margin-top:8px;
+  font-size:13px;
+  color:#6b0036;
+}
+
+/* Final line */
+.forever{
+  margin-top:16px;
+  font-size:20px;
+  font-weight:600;
+  color:#6b0036;
+  opacity:0;
+  animation:reveal 2s ease forwards;
+  animation-delay:3s;
+  text-shadow:0 0 12px rgba(255,255,255,0.8);
+}
+
+@keyframes reveal{
+  from{opacity:0; transform:translateY(14px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<script>
+for(let i=0;i<20;i++){
+  let h=document.createElement("div");
+  h.className="heart-bg";
+  h.innerHTML="💗";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(5+Math.random()*6)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<div class="scene">
+  <div class="card">
+
+    <div class="teddy">
+      <div class="head">
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="nose"></div>
+      </div>
+      <div class="body">
+        <div class="heart">🤍</div>
+      </div>
+    </div>
+
+    <h1>Happy Teddy Day<br>My Jalebi 🧸💗</h1>
+
+    <p>
+      <b>My Jalebi 😚💗</b><br><br>
+      On this Teddy Day, I just want you to know that I wish to be your comfort like a soft teddy — always close, always warm, always yours. In your smiles, I find my happiness, and in your silence, I find my responsibility to hold you tighter. No matter what the day brings, remember there’s someone who chooses you every time, who loves you beyond words and distance. You are my calm, my sweetness, my forever 🧸🤍
+    </p>
+
+    <div class="signature">— Always Yours 💞</div>
+    <div class="forever">Love you Forever ♾️💗</div>
+
+  </div>
+</div>
+
+</body>
+</html>
